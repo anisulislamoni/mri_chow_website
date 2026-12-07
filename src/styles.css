@@ -1,0 +1,174 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/source-serif-4';
+
+/* Same palette as the firm's CRM and receipts: deep navy with a muted gold accent. */
+@theme {
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', Georgia, serif;
+  --color-navy: #11253d;
+  --color-navy-2: #1b3654;
+  --color-navy-3: #2a4a6d;
+  --color-gold: #c5a36e;
+  --color-gold-deep: #9c7a45;
+  --color-gold-soft: #f7efe2;
+  --color-ink: #1c2b3b;
+  --color-body: #475567;
+  --color-muted: #6f7d8e;
+  --color-line: #e5e9ee;
+  --color-paper: #fbfaf7;
+  --color-ok: #23805f;
+  --color-bad: #b24b40;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    color: var(--color-ink);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-gold-soft);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1160px] px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply text-[12.5px] font-semibold tracking-[0.18em] uppercase;
+    color: var(--color-gold-deep);
+  }
+  .rule {
+    @apply block h-[2px] w-12;
+    background: var(--color-gold);
+  }
+  .btn,
+  .btn-gold,
+  .btn-navy,
+  .btn-ghost-light,
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold transition-colors duration-150;
+  }
+  :is(.btn, .btn-gold, .btn-navy, .btn-ghost-light, .btn-outline) svg {
+    @apply size-[17px] shrink-0;
+  }
+  .btn-gold {
+    @apply text-navy;
+    background: var(--color-gold);
+  }
+  .btn-gold:hover {
+    background: #d4b582;
+  }
+  .btn-navy {
+    @apply text-white;
+    background: var(--color-navy);
+  }
+  .btn-navy:hover {
+    background: var(--color-navy-2);
+  }
+  .btn-ghost-light {
+    @apply border border-white/30 text-white;
+  }
+  .btn-ghost-light:hover {
+    @apply border-white/60 bg-white/5;
+  }
+  .btn-outline {
+    @apply border text-ink;
+    border-color: #cfd6de;
+  }
+  .btn-outline:hover {
+    @apply bg-white;
+    border-color: var(--color-ink);
+  }
+  .card {
+    @apply rounded-2xl border bg-white;
+    border-color: var(--color-line);
+  }
+  .link {
+    @apply font-semibold underline decoration-1 underline-offset-4;
+    color: var(--color-navy-2);
+    text-decoration-color: var(--color-gold);
+  }
+  .link:hover {
+    color: var(--color-gold-deep);
+  }
+
+  /* Dark hero / band backgrounds: navy with faint diagonal lines. */
+  .navy-band {
+    background-color: var(--color-navy);
+    background-image:
+      radial-gradient(1200px 500px at 85% -10%, rgba(197, 163, 110, 0.16), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 22px);
+  }
+
+  /* Form controls */
+  .field {
+    @apply grid gap-1.5;
+  }
+  .label {
+    @apply text-[14px] font-semibold text-ink;
+  }
+  .input {
+    @apply w-full rounded-xl border bg-white px-4 py-3 text-[15.5px] text-ink transition-colors;
+    border-color: #d5dbe2;
+  }
+  .input::placeholder {
+    color: #9aa5b2;
+  }
+  .input:hover {
+    border-color: #b9c2cc;
+  }
+  .input:focus {
+    @apply outline-none;
+    border-color: var(--color-navy-3);
+    box-shadow: 0 0 0 3px rgba(42, 74, 109, 0.12);
+  }
+  .input[aria-invalid='true'] {
+    border-color: var(--color-bad);
+  }
+  select.input {
+    @apply appearance-none pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236f7d8e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+
+  .prose-legal h2 {
+    @apply mt-10 mb-3 text-[24px];
+  }
+  .prose-legal p,
+  .prose-legal li {
+    @apply mb-3;
+  }
+  .prose-legal ul {
+    @apply list-disc pl-6;
+  }
+}
